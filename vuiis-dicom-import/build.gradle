@@ -1,62 +1,41 @@
 group 'org.vumc.vuiis.plugin'
-version '2.0.1'
+version '2.1.0'
+
 
 buildscript {
-    ext {
-        vXnat = '1.8.0'
-    }
     repositories {
-        mavenLocal()
         mavenCentral()
-        jcenter()
-        maven {
-            url 'https://nrgxnat.jfrog.io/nrgxnat/libs-release'
-            name 'XNAT Release Repository'
-        }
-        maven {
-            url 'https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot'
-            name 'XNAT Snapshot Repository'
-        }
+        maven { url 'https://nrgxnat.jfrog.io/nrgxnat/libs-release' }
+        maven { url 'https://nrgxnat.jfrog.io/nrgxnat/ext-release' }
     }
     dependencies {
-        classpath "org.nrg.xnat.build:xnat-data-builder:${vXnat}"
-        classpath "io.spring.gradle:dependency-management-plugin:1.0.11.RELEASE"
+        classpath "org.nrg.xnat.build:xnat-data-builder:1.10.2.1"
     }
 }
 
-apply plugin: 'io.spring.dependency-management'
-apply plugin: 'java'
-apply plugin: 'xnat-data-builder'
+apply plugin: "java"
+apply plugin: "org.nrg.xnat.build.xnat-data-builder"
 
-sourceCompatibility = 8
-targetCompatibility = 8
 
 repositories {
-    mavenLocal()
     mavenCentral()
-    jcenter()
-    maven {
-        url 'http://dcm4che.org/maven2'
-        name 'dcm4che Maven Repository'
-    }
-    maven {
-        url 'https://nrgxnat.jfrog.io/nrgxnat/libs-release'
-        name 'XNAT Release Repository'
-    }
-    maven {
-        url 'https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot'
-        name 'XNAT Snapshot Repository'
-    }
+    maven { url 'https://dcm4che.org/maven2' }
+    maven { url 'https://nrgxnat.jfrog.io/nrgxnat/libs-release' }
+    maven { url 'https://nrgxnat.jfrog.io/nrgxnat/ext-release' }
 }
 
-dependencyManagement.imports {
-    mavenBom "org.nrg:parent:${vXnat}"
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
 }
 
 dependencies {
-    implementation platform("org.nrg:parent:${vXnat}")
-    implementation "org.nrg:PrearcImporter:${vXnat}"
+    implementation platform("org.nrg:parent:1.10.2.1")
     implementation("org.nrg.xnat:web")
+    implementation 'org.dcm4che:dcm4che-core:5.31.2'
+    implementation "org.nrg:dicom-xnat-util:1.10.2.1"
 }
 
 // This tells the compiler where to find source code.
