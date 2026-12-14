@@ -1,46 +1,55 @@
 group "org.vumc.vuiis.plugin"
-version "genProcData-1.4.3"
+version "genProcData-1.5.0"
+def xnatVersion = "1.10.2.1"
 
 buildscript {
     repositories {
-        jcenter()
+        mavenCentral()
         maven {
             url "https://nrgxnat.jfrog.io/nrgxnat/libs-release"
         }
     }
     dependencies {
-        classpath "org.nrg.xnat.build:xnat-data-builder:1.8.0"
-        classpath "io.spring.gradle:dependency-management-plugin:1.0.11.RELEASE"
+        classpath "org.nrg.xnat.build:xnat-data-builder:${xnatVersion}"
     }
 }
 
-apply plugin: "io.spring.dependency-management"
 apply plugin: "java"
-apply plugin: "xnat-data-builder"
+apply plugin: "org.nrg.xnat.build.xnat-data-builder"
+
 
 repositories {
-    jcenter()
+    mavenCentral()
     maven {
-        url 'https://nrgxnat.jfrog.io/nrgxnat/libs-release'
+        url 'https://nrgxnat.jfrog.io/nrgxnat/libs-release' 
     }
 }
 
-sourceCompatibility = 8
-targetCompatibility = 8
-
-dependencyManagement.imports {
-    mavenBom "org.nrg:parent:1.8.0"
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
 }
 
 dependencies {
-    implementation("org.nrg.xnat:web") {
-        transitive = false
-    }
-    implementation("org.nrg.xnat:xnat-data-models") {
-        transitive = false
-    }
+    implementation platform("org.nrg:parent:${xnatVersion}")
+    implementation("org.nrg.xnat:web")
     implementation "org.nrg.xdat:core"
+    implementation "turbine:turbine:2.3.3"
 }
+
+
+configurations.all {
+    exclude group: 'velocity', module: 'texen'
+    exclude group: 'velocity', module: 'velocity-texen'
+    exclude group: 'jamon', module: 'jamon'
+    exclude group: 'javax.jms', module: 'jms'
+    exclude group: 'com.sun.jmx', module: 'jmxri'
+    exclude group: 'javax.sql', module: 'jdbc-stdext'
+    exclude group: 'javax.transaction', module: 'jta'
+    exclude group: 'com.sun.jdmk', module: 'jmxtools'
+}
+
 
 sourceSets {
     main {
