@@ -3,3 +3,4 @@
 */build/resources
 */build/tmp
 */build/xnat-generated
+.DS_Store
