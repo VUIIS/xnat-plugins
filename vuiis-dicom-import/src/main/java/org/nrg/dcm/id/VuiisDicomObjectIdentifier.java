@@ -2,8 +2,8 @@ package org.nrg.dcm.id;
 
 import com.google.common.collect.ImmutableSortedSet;
 import org.apache.commons.lang3.StringUtils;
-import org.dcm4che2.data.DicomObject;
-import org.dcm4che2.data.Tag;
+import org.dcm4che3.data.Attributes;
+import org.dcm4che3.data.Tag;
 import org.nrg.dcm.ChainExtractor;
 import org.nrg.dcm.Extractor;
 import org.nrg.xdat.om.XnatProjectdata;
@@ -18,6 +18,8 @@ import java.util.regex.Pattern;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import org.dcm4che3.data.ElementDictionary;
 
 
 public class VuiisDicomObjectIdentifier implements DicomObjectIdentifier<XnatProjectdata> {
@@ -59,8 +61,8 @@ public class VuiisDicomObjectIdentifier implements DicomObjectIdentifier<XnatPro
         return _name;
     }
 
-     @Override
-    public final XnatProjectdata getProject(final DicomObject o) {
+    @Override
+    public final XnatProjectdata getProject(final Attributes o) {
         if (null == user && null != userProvider) {
             user = userProvider.get();
         }
@@ -69,7 +71,7 @@ public class VuiisDicomObjectIdentifier implements DicomObjectIdentifier<XnatPro
     }
 
     @Override
-    public final String getSessionLabel(final DicomObject o) {
+    public final String getSessionLabel(final Attributes o) {
         String vuiis_id = null;
         int uindex = -1;
         int cindex = -1;
@@ -116,7 +118,7 @@ public class VuiisDicomObjectIdentifier implements DicomObjectIdentifier<XnatPro
     }
 
     @Override
-    public final String getSubjectLabel(final DicomObject o) {
+    public final String getSubjectLabel(final Attributes o) {
         String vuiis_id = null;
         int uindex = -1;
         int cindex = -1;
@@ -157,7 +159,7 @@ public class VuiisDicomObjectIdentifier implements DicomObjectIdentifier<XnatPro
 
         // Replace PatientName with the parsed subject Label
         _log.debug("Setting PatientName to Subject");
-        o.putString(Tag.PatientName, o.vrOf(Tag.PatientName), label);
+        o.setString(Tag.PatientName, ElementDictionary.vrOf(Tag.PatientName, null), label);
 
         return label;
     }
@@ -171,7 +173,7 @@ public class VuiisDicomObjectIdentifier implements DicomObjectIdentifier<XnatPro
     }
 
     @Override
-    public final Boolean requestsAutoarchive(DicomObject o) {
+    public final Boolean requestsAutoarchive(Attributes o) {
         final String aa = _aaExtractor.extract(o);
         if (null == aa) {
             return null;

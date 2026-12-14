@@ -6,8 +6,8 @@ import java.util.SortedSet;
 import javax.inject.Inject;
 
 import org.apache.commons.lang3.StringUtils;
-import org.dcm4che2.data.DicomObject;
-import org.dcm4che2.data.Tag;
+import org.dcm4che3.data.Attributes;
+import org.dcm4che3.data.Tag;
 import org.nrg.xdat.om.XnatProjectdata;
 import org.nrg.xdat.services.StudyRoutingService;
 import org.nrg.xft.security.UserI;
@@ -28,7 +28,7 @@ public class VuiisDicomProjectIdentifier implements DicomProjectIdentifier {
     public SortedSet<Integer> getTags() { return tags; }
 
     @Override
-    public XnatProjectdata apply(final UserI user, final DicomObject o) {
+    public XnatProjectdata apply(final UserI user, final Attributes o) {
         String vuiis_id = null;
         int uindex = -1;
         int cindex = -1;
