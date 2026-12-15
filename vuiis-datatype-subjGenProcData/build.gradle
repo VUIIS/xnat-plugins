@@ -1,6 +1,6 @@
 group "org.vumc.vuiis.plugin"
 version "subjGenProcData-2.1.0"
-def xnatVersion = "1.10.2.1"
+def xnatVersion = "1.10.3"
 
 
 buildscript {
@@ -9,7 +9,7 @@ buildscript {
         maven { url "https://nrgxnat.jfrog.io/nrgxnat/libs-release" }
     }
     dependencies {
-        classpath "org.nrg.xnat.build:xnat-data-builder:1.10.2.1"
+        classpath "org.nrg.xnat.build:xnat-data-builder:1.10.3"
     }
 }
 

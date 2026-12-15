@@ -9,7 +9,7 @@ buildscript {
         maven { url 'https://nrgxnat.jfrog.io/nrgxnat/ext-release' }
     }
     dependencies {
-        classpath "org.nrg.xnat.build:xnat-data-builder:1.10.2.1"
+        classpath "org.nrg.xnat.build:xnat-data-builder:1.10.3"
     }
 }
 
@@ -32,10 +32,10 @@ java {
 }
 
 dependencies {
-    implementation platform("org.nrg:parent:1.10.2.1")
+    implementation platform("org.nrg:parent:1.10.3")
     implementation("org.nrg.xnat:web")
     implementation 'org.dcm4che:dcm4che-core:5.31.2'
-    implementation "org.nrg:dicom-xnat-util:1.10.2.1"
+    implementation "org.nrg:dicom-xnat-util:1.10.3"
 }
 
 // This tells the compiler where to find source code.

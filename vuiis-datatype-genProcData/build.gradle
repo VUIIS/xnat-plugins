@@ -1,6 +1,5 @@
 group "org.vumc.vuiis.plugin"
 version "genProcData-1.5.0"
-def xnatVersion = "1.10.2.1"
 
 buildscript {
     repositories {
@@ -10,7 +9,7 @@ buildscript {
         }
     }
     dependencies {
-        classpath "org.nrg.xnat.build:xnat-data-builder:${xnatVersion}"
+        classpath "org.nrg.xnat.build:xnat-data-builder:1.10.3"
     }
 }
 
@@ -32,7 +31,7 @@ java {
 }
 
 dependencies {
-    implementation platform("org.nrg:parent:${xnatVersion}")
+    implementation platform("org.nrg:parent:1.10.3")
     implementation("org.nrg.xnat:web")
     implementation "org.nrg.xdat:core"
     implementation "turbine:turbine:2.3.3"
